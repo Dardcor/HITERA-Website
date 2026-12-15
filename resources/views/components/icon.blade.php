@@ -1,0 +1,2 @@
+@props(['name', 'size' => 20])
+<i data-lucide="{{ $name }}" style="width:{{ $size }}px;height:{{ $size }}px" {{ $attributes }}></i>

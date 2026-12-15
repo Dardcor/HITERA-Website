@@ -1,107 +1,94 @@
-# Hitera - Website Dashboard
+# HITERA — Laravel
 
-Hitera adalah platform manajemen kesehatan dan produktivitas terintegrasi premium yang dirancang untuk membantu pengguna melacak aktivitas kesehatan harian (air minum, jam tidur, olahraga, dan catatan) serta mengelola tugas harian secara efisien dengan sinkronisasi waktu nyata.
+Konversi penuh HITERA dari Next.js 14 ke **Laravel 12 (PHP 8.2+)** dengan desain,
+logika, dan tampilan yang dipertahankan sama seperti versi sebelumnya
+(Blade + Tailwind CSS + Vite, ikon Lucide, PWA).
 
-Repository ini berisi kode sumber untuk **Website Dashboard** yang dibangun menggunakan teknologi modern berbasis Next.js.
+Data tidak lagi disimpan di `localStorage` browser: semua data user
+(transaksi, kesehatan, tugas, notifikasi, settings) disimpan di
+**PostgreSQL lokal** — PostgreSQL-first sejak awal agar mudah dipindah ke VPS.
+Lihat [docs/POSTGRESQL-LOCAL.md](docs/POSTGRESQL-LOCAL.md) dan
+[CONVERSION_NOTES.md](CONVERSION_NOTES.md) untuk detail paritas & deviasi.
 
----
+## Fitur
 
-## 🚀 Fitur Utama
+- **Keuangan**: saldo/pemasukan/pengeluaran, tambah & hapus transaksi,
+  kategori per jenis, history dengan preset Minggu/Bulan/Tahun/Semua + filter.
+- **Kesehatan**: air minum (gelas 250 ml), jam tidur, olahraga, catatan —
+  satu catatan per hari (upsert), 7 record terakhir, history per rentang tanggal.
+- **Tugas**: tambah, prioritas rendah/sedang/tinggi, deadline + jam,
+  toggle selesai, filter semua/aktif/selesai, grouping per tanggal, history.
+- **Dashboard**: sapaan per jam WIB, kartu saldo + grafik area tren 7 hari,
+  ringkasan kesehatan & progress tugas.
+- **Notifikasi**: riwayat in-app dengan status unread/read, peringatan deadline,
+  toggle + jam pengingat per modul.
+- **Pengaturan**: profil (username + nama lengkap), ganti password,
+  bahasa 5 (Indonesia, English, Malaysia, Japan, China), tema gelap/terang,
+  lokasi (geolocation), kontrol data (export/import JSON + hapus semua data).
+- **Auth**: register/login username-atau-email, session Laravel,
+  reset password via email (token sekali pakai).
+- **PWA**: manifest + service worker, ikon `/logo.png`.
 
-- **Dashboard Finansial & Keuangan**: Pemantauan transaksi pendapatan dan pengeluaran secara visual dan dinamis dengan diagram interaktif.
-- **Manajemen Kesehatan (Health Tracker)**:
-  - Pelacakan jumlah gelas air minum harian.
-  - Pelacakan durasi tidur (jam).
-  - Pelacakan durasi olahraga (jam & menit).
-  - Catatan harian kesehatan dengan penulisan markdown/teks biasa.
-  - Grafik tren dan visualisasi riwayat kesehatan lengkap.
-- **Manajemen Tugas & Produktivitas (Task Management)**:
-  - Pembuatan tugas dengan prioritas (Rendah, Sedang, Tinggi).
-  - Penentuan batas waktu (tanggal dan jam deadline).
-  - Status tugas real-time (Aktif, Selesai, Ditunda).
-  - Tampilan informasi waktu pembuatan tugas yang presisi dan sinkron dengan aplikasi mobile.
-- **Sistem Notifikasi Real-time**: Pemberitahuan untuk aktivitas penting, perubahan data, dan pengingat deadline tugas.
-- **Multi-bahasa Premium (Localization)**: Dukungan penuh 5 bahasa: Indonesia, Inggris, Melayu, Jepang, dan Mandarin secara real-time.
+URL sama seperti versi Next.js: `/`, `/login`, `/register`, `/forgot-password`,
+`/loading`, `/dashboard`, `/dashboard/keuangan(+/history)`,
+`/dashboard/kesehatan(+/history)`, `/dashboard/tugas(+/history)`,
+`/dashboard/notifikasi`, `/dashboard/pengaturan/...`.
 
----
+## Menjalankan secara lokal
 
-## 🛠️ Stack Teknologi
+Prasyarat: PHP 8.2+, Composer, Node.js 18+, PostgreSQL (lihat
+[docs/POSTGRESQL-LOCAL.md](docs/POSTGRESQL-LOCAL.md) untuk setup lokal
+di `127.0.0.1:5433`, database `hitera`, user `hitera`).
 
-- **Framework Utama**: Next.js 14 (App Router)
-- **Bahasa Pemrograman**: TypeScript
-- **Styling**: Tailwind CSS & CSS Variables (Sistem warna kustom bertema gelap premium)
-- **Komponen UI**: Shadcn UI (Card, Input, Button, Modal)
-- **Database & Otentikasi**: Supabase (PostgreSQL, Supabase Auth, Real-time Real-time Engine)
-- **Manajemen Tanggal & Waktu**: `date-fns` untuk pemformatan tanggal lokal yang konsisten.
-- **Ikon**: Lucide React
-
----
-
-## ⚙️ Persyaratan Sistem
-
-Pastikan Anda telah menginstal perangkat lunak berikut sebelum memulai:
-- [Node.js](https://nodejs.org/) (Versi 18 atau lebih baru direkomendasikan)
-- [npm](https://www.npmjs.com/) atau [yarn](https://yarnpkg.com/)
-- Akun [Supabase](https://supabase.com/) untuk manajemen database dan otentikasi.
-
----
-
-## 💻 Cara Instalasi & Menjalankan Project
-
-### 1. Clone Repository & Masuk ke Direktori
 ```bash
-git clone <repository-url>
-cd Hitera-Website
-```
-
-### 2. Instalasi Dependensi
-Instal semua pustaka pihak ketiga yang dibutuhkan:
-```bash
+composer install
+cp .env.example .env        # sesuaikan DB_PASSWORD dengan password lokalmu
+php artisan key:generate
+php artisan migrate
 npm install
+npm run build               # atau: npm run dev
+php artisan serve
 ```
 
-### 3. Konfigurasi Environment Variables
-Salin file konfigurasi contoh `.env.example` menjadi `.env` baru:
+Buka http://localhost:8000 — daftar akun baru, atau seed akun demo:
+
 ```bash
-cp .env.example .env
-```
-Buka file `.env` dan masukkan kredensial Supabase Anda:
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+php artisan db:seed         # demo@hitera.test / password (ganti setelah login)
 ```
 
-### 4. Menjalankan Server Pengembangan Lokal
-Jalankan dev server lokal:
+## Migrasi data dari versi lama (localStorage)
+
+Di **Pengaturan → Kontrol Data** ada Export/Import JSON. Format import memakai
+kunci localStorage lama:
+
+```json
+{
+  "hitera_transaksi": [{ "jenis": "pengeluaran", "jumlah": 15000, "kategori": "Transport",
+                          "deskripsi": "Bensin", "tanggal": "2026-12-14" }],
+  "hitera_kesehatan": [{ "tanggal": "2026-12-14", "air_minum": 7, "jam_tidur": 8,
+                          "olahraga_jam": 0, "olahraga_menit": 30, "catatan": "OK" }],
+  "hitera_tugas": [{ "judul": "Tugas lama", "prioritas": "sedang", "status": "aktif",
+                      "tanggal_target": "2026-12-14" }],
+  "hitera_notifikasi_history": [{ "tipe": "tugas", "pesan": "...", "is_read": false }],
+  "settings": { "bahasa": "id" },
+  "profile": { "username": "dardcor", "full_name": "Dardcor" }
+}
+```
+
+`user_id` di berkas diabaikan (data masuk ke akun yang login), duplikat dilewati,
+dan akun/password lama tidak diimpor — buat akun baru di Laravel lalu import datanya.
+
+## Tes
+
+Tes memakai database PostgreSQL terpisah `hitera_test` (lihat `phpunit.xml`):
+
 ```bash
-npm run dev
-```
-Setelah server berjalan, buka browser Anda dan akses halaman di [http://localhost:3000](http://localhost:3000).
-
-### 5. Membuat Build Produksi
-Untuk mengompilasi dan mengoptimalkan aplikasi untuk lingkungan produksi:
-```bash
-npm run build
-npm run start
+php artisan test
 ```
 
----
+## Pindah ke VPS
 
-## 📂 Struktur Direktori Utama
-
-```text
-Hitera-Website/
-├── public/              # Aset statis (ikon, gambar, manifes web)
-├── src/
-│   ├── app/             # Routing Next.js App Router (Layouts, Pages)
-│   │   ├── dashboard/   # Dashboard (Kesehatan, Tugas, Keuangan, Pengaturan)
-│   │   └── page.tsx     # Landing Page Utama
-│   ├── components/      # Komponen UI Reusable (Keuangan, Kesehatan, Tugas, UI Card/Modal)
-│   ├── contexts/        # React Contexts (LanguageContext untuk lokalisasi multi-bahasa)
-│   ├── hooks/           # Custom React Hooks (useAuth, useTugas, useKeuangan)
-│   ├── lib/             # Konfigurasi utilitas (Supabase client, format tanggal, translations)
-│   └── types/           # Definisi tipe data TypeScript (DataKesehatan, Tugas, Transaksi)
-├── .env.example         # File contoh environment variables
-├── package.json         # Konfigurasi dependensi dan skrip proyek
-└── tailwind.config.ts   # Konfigurasi tema Tailwind CSS
-```
+Samakan major version PostgreSQL di VPS, `pg_dump` dari lokal, restore di VPS,
+lalu ubah `.env` Laravel (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`,
+`DB_PASSWORD`). Kode dan migrations tidak perlu berubah.
+Detail: [docs/POSTGRESQL-LOCAL.md](docs/POSTGRESQL-LOCAL.md).

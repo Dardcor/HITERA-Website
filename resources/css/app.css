@@ -1,0 +1,170 @@
+/* Dikonversi dari src/app/globals.css (Next.js) — variabel tema, animasi, scrollbar sama persis. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme='dark'] {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1e1e2a;
+  --border: #2a2a3a;
+  --border-focus: #00c2ff;
+  --text-primary: #f0f0ff;
+  --text-secondary: #8888aa;
+  --text-muted: #555570;
+  --accent-blue: #00c2ff;
+  --accent-blue-dim: rgba(0, 194, 255, 0.11);
+  --accent-green: #00e676;
+  --accent-green-dim: rgba(0, 230, 118, 0.11);
+  --accent-red: #ff4d6d;
+  --accent-red-dim: rgba(255, 77, 109, 0.11);
+  --accent-yellow: #ffd60a;
+  --accent-yellow-dim: rgba(255, 214, 10, 0.11);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #E5E7EB;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f3f5;
+  --border: #e9ecef;
+  --border-focus: #00c2ff;
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #868e96;
+  --accent-blue: #00c2ff;
+  --accent-blue-dim: rgba(0, 194, 255, 0.11);
+  --accent-green: #00e676;
+  --accent-green-dim: rgba(0, 230, 118, 0.11);
+  --accent-red: #ff4d6d;
+  --accent-red-dim: rgba(255, 77, 109, 0.11);
+  --accent-yellow: #ffd60a;
+  --accent-yellow-dim: rgba(255, 214, 10, 0.11);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+}
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #111118;
+  --bg-card: #16161f;
+  --bg-card-hover: #1e1e2a;
+  --border: #2a2a3a;
+  --border-focus: #00c2ff;
+  --text-primary: #f0f0ff;
+  --text-secondary: #8888aa;
+  --text-muted: #555570;
+  --accent-blue: #00c2ff;
+  --accent-blue-dim: rgba(0, 194, 255, 0.11);
+  --accent-green: #00e676;
+  --accent-green-dim: rgba(0, 230, 118, 0.11);
+  --accent-red: #ff4d6d;
+  --accent-red-dim: rgba(255, 77, 109, 0.11);
+  --accent-yellow: #ffd60a;
+  --accent-yellow-dim: rgba(255, 214, 10, 0.11);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+@layer base {
+  input[type="date"] {
+    color-scheme: dark;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInFromBottom {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-in {
+  animation-duration: 300ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+.fade-in { animation-name: fadeIn; }
+.slide-in-from-bottom-4 { animation-name: slideInFromBottom; }
+.zoom-in-95 { animation-name: zoomIn; }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.transition-standard {
+  @apply transition-all duration-200 ease-in-out;
+}
+@keyframes slideInFromBottom6 {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideInFromBottom8 {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideInFromBottom10 {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-in-from-bottom-6 { animation-name: slideInFromBottom6; }
+.slide-in-from-bottom-8 { animation-name: slideInFromBottom8; }
+.slide-in-from-bottom-10 { animation-name: slideInFromBottom10; }
+
+/* Ikon lucide (pengganti lucide-react) */
+.lucide { flex-shrink: 0; }
